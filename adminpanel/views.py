@@ -98,7 +98,7 @@ def members_pending(request):
         return redirect('adminpanel:members_pending')
 
     members = Member.objects.filter(status=Member.PENDING).select_related('user', 'institution', 'industry')
-    return render(request, 'adminpanel/members_pending.html', {
+    return render(request, 'adminpanel/members_pending.html', {)
         'members': members,
         'incomplete_users': _incomplete_signups().order_by('-date_joined'),
     # Users whose signup crashed before their Member profile was saved. They
