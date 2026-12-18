@@ -45,6 +45,10 @@ if RENDER_EXTERNAL_HOSTNAME:
 # Allow all onrender.com domains (Django wildcard syntax is '.domain', not '*.domain')
 if not DEBUG:
     ALLOWED_HOSTS.append('.onrender.com')  # leading dot = any subdomain
+CSRF_TRUSTED_ORIGINS = list(globals().get('CSRF_TRUSTED_ORIGINS', [])) + [
+'https://keptoyouthgroup.co.za',
+'https://www.keptoyouthgroup.co.za',
+]
 
 
 # Application definition
